@@ -58,7 +58,7 @@ The platform covers three layers:
 |---|---|
 | 🗄 **Database** | PostgreSQL schema with 7 related tables, constraints and indexes, plus a seeding script that loads the processed CSV files |
 | ⚙️ **Backend** | FastAPI application with **18 REST endpoints**: price history, market analytics, real-time price forecasting, trend classification and anomaly detection. Loads the trained ML models and serves their predictions |
-| 🖥 **Frontend** | 5-page interactive dashboard in HTML, CSS and vanilla JavaScript, with Chart.js charts and full **Arabic (RTL) / English** support |
+| 🖥 **Frontend** | 5-page interactive dashboard in HTML, CSS and vanilla JavaScript, with Chart.js charts, in **English** with full **Arabic (RTL)** support |
 
 **What a user can do on the platform**
 
@@ -75,7 +75,7 @@ The platform covers three layers:
 
 - **قاعدة بيانات PostgreSQL**: 7 جداول بينها علاقات، وبتتخزن فيها أسعار السلع والأسواق والدول والمؤشرات الاقتصادية وبيانات الطقس.
 - **Backend بـ FastAPI**: فيه 18 API لعرض الأسعار والتحليلات. بيحمّل موديلات تعلم الآلة، وبيرجّع التنبؤ بالأسعار لحظيًا، واتجاه السعر، والتغيرات غير الطبيعية.
-- **واجهة تفاعلية بـ HTML وCSS وJavaScript**: 5 صفحات فيها رسوم بيانية، وبتدعم **العربي والإنجليزي** وتقدر تبدّل بينهم بضغطة واحدة.
+- **واجهة تفاعلية بـ HTML وCSS وJavaScript**: 5 صفحات فيها رسوم بيانية. اللغة الأساسية **الإنجليزي**، وتقدر تحوّلها لـ**العربي** بضغطة واحدة.
 
 ---
 
@@ -574,7 +574,7 @@ A **framework-free** frontend: plain HTML, CSS and JavaScript, with no build ste
 
 ### Bilingual & RTL Support
 
-- **Arabic is the default**, and English is one click away (the button in the sidebar). The choice is saved.
+- **English is the default**, and Arabic is one click away (the button in the sidebar). The choice is saved.
 - Switching sets `<html lang dir>`, so the whole layout mirrors for RTL using CSS logical properties (`margin-inline`, `text-align: start`, …).
 - Every UI text goes through `t(key)`. Data names (Rice → أرز, Cairo → القاهرة) go through `tn(name)`. Names without a translation fall back to the original, so new datasets still display correctly.
 - **Charts follow the direction:** in Arabic the time axis runs right-to-left and the value axis moves to the right. Legends and tooltips are RTL too.
