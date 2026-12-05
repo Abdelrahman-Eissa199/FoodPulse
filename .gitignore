@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Local database
+data/*.db
+
+# Raw downloads (can be large). Processed CSVs are committed so the app runs after clone.
+data/raw/*
+!data/raw/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
