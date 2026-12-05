@@ -102,7 +102,7 @@ const NAMES_AR = {
 };
 
 const Lang = {
-  get current() { return localStorage.getItem("fp-lang") || "ar"; },
+  get current() { return localStorage.getItem("fp-lang") || "en"; },
   set(lang) { localStorage.setItem("fp-lang", lang); location.reload(); },
   get isRTL() { return this.current === "ar"; },
   locale() { return this.isRTL ? "ar-EG-u-nu-latn" : "en-US"; },
