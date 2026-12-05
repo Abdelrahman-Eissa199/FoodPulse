@@ -1,0 +1,40 @@
+# PostgreSQL + API in Docker.
+#   docker compose up -d --build
+#   docker compose exec api python scripts/seed_db.py
+#   docker compose exec api python scripts/train_placeholder_models.py   # only until real models exist
+# Then open http://localhost:8000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: foodpulse
+      POSTGRES_PASSWORD: foodpulse
+      POSTGRES_DB: foodpulse
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"   # 5433 on the host to avoid clashing with other local Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foodpulse"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://foodpulse:foodpulse@db:5432/foodpulse
+      DATA_DIR: /app/data/processed
+      MODELS_DIR: /app/ml_models
+      FRONTEND_DIR: /app/frontend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./ml_models:/app/ml_models
+      - ./frontend:/app/frontend
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
