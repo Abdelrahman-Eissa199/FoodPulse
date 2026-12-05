@@ -1,0 +1,78 @@
+{
+  "version": "0.1.0-placeholder",
+  "note": "Placeholder models. Replace with Person 3's trained models.",
+  "price_model": {
+    "file": "price_model.joblib",
+    "features": [
+      "commodity",
+      "market",
+      "country",
+      "category",
+      "month",
+      "price",
+      "price_lag_1",
+      "price_lag_2",
+      "price_lag_3",
+      "pct_change_1",
+      "pct_change_3",
+      "rolling_mean_3",
+      "rolling_std_3",
+      "rolling_mean_6",
+      "rolling_std_6",
+      "zscore_6",
+      "inflation_rate",
+      "exchange_rate",
+      "avg_temp",
+      "rainfall_mm"
+    ],
+    "target": "log_return",
+    "metrics": {
+      "mae": 128.2228,
+      "rmse": 463.052,
+      "mape": 4.99
+    }
+  },
+  "trend_model": {
+    "file": "trend_model.joblib",
+    "features": [
+      "commodity",
+      "market",
+      "country",
+      "category",
+      "month",
+      "price",
+      "price_lag_1",
+      "price_lag_2",
+      "price_lag_3",
+      "pct_change_1",
+      "pct_change_3",
+      "rolling_mean_3",
+      "rolling_std_3",
+      "rolling_mean_6",
+      "rolling_std_6",
+      "zscore_6",
+      "inflation_rate",
+      "exchange_rate",
+      "avg_temp",
+      "rainfall_mm"
+    ],
+    "classes": [
+      "down",
+      "stable",
+      "up"
+    ],
+    "threshold_pct": 2.0,
+    "metrics": {
+      "accuracy": 0.6303,
+      "f1_macro": 0.5775
+    }
+  },
+  "anomaly_model": {
+    "file": "anomaly_model.joblib",
+    "features": [
+      "pct_change_1",
+      "zscore_6"
+    ],
+    "metrics": {}
+  }
+}
