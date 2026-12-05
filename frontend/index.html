@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodPulse · Dashboard</title>
+  <script>document.documentElement.dir = (localStorage.getItem("fp-lang") || "ar") === "ar" ? "rtl" : "ltr";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+<main class="main" id="main">
+  <div class="note" id="sampleNote" data-i18n="sampleNote" hidden></div>
+  <div class="page-header">
+    <div><h1 class="page-title" data-i18n="dashTitle"></h1><div class="page-sub" data-i18n="dashSub"></div></div>
+  </div>
+<div class="filters">
+    <div class="field"><label data-i18n="country"></label><select id="country"></select></div>
+  </div>
+  <div class="grid grid-4" id="kpis"></div>
+  <div class="grid grid-2" style="margin-top:16px">
+    <div class="card">
+      <div class="card-head"><div><div class="card-title" data-i18n="topMovers"></div><div class="card-sub" data-i18n="topMoversSub"></div></div></div>
+      <div class="chart-box lg"><canvas id="moversChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><div class="card-title" data-i18n="trendSignals"></div><div class="card-sub" data-i18n="trendSignalsSub"></div></div></div>
+      <div class="grid grid-3" id="trendCounts" style="margin-bottom:12px"></div>
+      <div class="table-wrap" style="max-height:300px"><table id="trendTable"></table></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="card-head"><div class="card-title" data-i18n="latestPrices"></div></div>
+    <div class="table-wrap"><table id="latestTable"></table></div>
+  </div>
+</main>
+</div>
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages/dashboard.js"></script>
+</body>
+</html>
