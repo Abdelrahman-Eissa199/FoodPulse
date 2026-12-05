@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodPulse · Insights</title>
+  <script>document.documentElement.dir = (localStorage.getItem("fp-lang") || "ar") === "ar" ? "rtl" : "ltr";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+<main class="main" id="main">
+  <div class="note" id="sampleNote" data-i18n="sampleNote" hidden></div>
+  <div class="page-header">
+    <div><h1 class="page-title" data-i18n="insightsTitle"></h1><div class="page-sub" data-i18n="insightsSub"></div></div>
+  </div>
+<div class="filters">
+    <div class="field"><label data-i18n="country"></label><select id="country"></select></div>
+    <div class="field"><label data-i18n="commodity"></label><select id="commodity"></select></div>
+  </div>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-head"><div><div class="card-title" data-i18n="correlation"></div><div class="card-sub" data-i18n="correlationSub"></div></div></div>
+      <div class="table-wrap"><table class="heatmap" id="corrTable"></table></div>
+      <div id="corrNotes" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><div class="card-title" data-i18n="seasonality"></div><div class="card-sub" data-i18n="seasonalitySub"></div></div></div>
+      <div class="chart-box"><canvas id="seasonChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><div class="card-title" data-i18n="compareMarkets"></div><div class="card-sub" data-i18n="compareMarketsSub"></div></div></div>
+      <div class="chart-box"><canvas id="marketsChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><div class="card-title" data-i18n="volatility"></div><div class="card-sub" data-i18n="volatilitySub"></div></div></div>
+      <div class="chart-box"><canvas id="volChart"></canvas></div>
+    </div>
+  </div>
+</main>
+</div>
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages/insights.js"></script>
+</body>
+</html>
